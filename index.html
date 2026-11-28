@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umar Khan — AI Research Engineer</title>
+  <meta name="description" content="Umar Khan — AI Research Engineer and MSc student (EE, AI Stream) at Yuan Ze University, Taiwan. Robotics, Computer Vision, Adversarial ML, LLMs." />
+  <meta property="og:title" content="Umar Khan — AI Research Engineer" />
+  <meta property="og:description" content="Robotics · Computer Vision · Adversarial Machine Learning · LLMs" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f766e'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='Georgia'>UK</text></svg>" />
+
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --ink: #1a1d21;
+      --muted: #5b6470;
+      --line: #e3e0d8;
+      --accent: #0f766e;
+      --accent-soft: #e2f1ef;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "IBM Plex Sans", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111417;
+        --surface: #181c20;
+        --ink: #e9ebee;
+        --muted: #9aa4ae;
+        --line: #2a3036;
+        --accent: #4fd1c5;
+        --accent-soft: #15302d;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ---------- Layout ---------- */
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 56px;
+    }
+    @media (max-width: 860px) {
+      .wrap { grid-template-columns: 1fr; gap: 0; }
+    }
+
+    /* ---------- Sidebar ---------- */
+    aside {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      padding: 64px 0 40px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (max-width: 860px) {
+      aside { position: static; height: auto; padding: 48px 0 8px; }
+    }
+    .avatar {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: grid; place-items: center;
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 700;
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    h1 {
+      font-family: var(--serif);
+      font-size: 40px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .role {
+      margin-top: 8px;
+      font-size: 17px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .affil { color: var(--muted); font-size: 15px; margin-top: 2px; }
+
+    .contact { list-style: none; margin-top: 26px; display: grid; gap: 10px; }
+    .contact li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; }
+    .contact svg { width: 17px; height: 17px; flex-shrink: 0; stroke: var(--muted); }
+
+    nav.toc { margin-top: 34px; display: grid; gap: 4px; }
+    nav.toc a {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      padding: 3px 0;
+      letter-spacing: 0.3px;
+    }
+    nav.toc a:hover, nav.toc a.active { color: var(--accent); text-decoration: none; }
+    @media (max-width: 860px) { nav.toc { display: none; } }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 30px;
+      padding: 10px 18px;
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 14.5px;
+      width: fit-content;
+      transition: background .15s, color .15s;
+    }
+    .btn:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+
+    /* ---------- Main ---------- */
+    main { padding: 64px 0 80px; }
+    @media (max-width: 860px) { main { padding-top: 24px; } }
+
+    section { padding: 8px 0 44px; scroll-margin-top: 24px; }
+    h2 {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 22px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+    .lead { font-size: 18px; line-height: 1.7; }
+    .lead + p { margin-top: 14px; color: var(--muted); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    /* Timeline entries */
+    .entry {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2px 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .entry:first-of-type { padding-top: 0; }
+    .entry:last-child { border-bottom: none; }
+    .entry h3 { font-size: 17px; font-weight: 600; }
+    .entry .org { color: var(--muted); font-size: 15px; }
+    .entry .date {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      text-align: right;
+      padding-top: 3px;
+    }
+    .entry .body { grid-column: 1 / -1; margin-top: 8px; }
+    .entry ul { padding-left: 18px; }
+    .entry li { margin: 3px 0; }
+    .entry li::marker { color: var(--accent); }
+    @media (max-width: 560px) {
+      .entry { grid-template-columns: 1fr; }
+      .entry .date { text-align: left; padding-top: 0; }
+    }
+
+    .fyp {
+      margin-top: 10px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    .fyp strong { display: block; margin-bottom: 4px; }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 680px) { .projects { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
+      transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 6px; }
+    .card p { font-size: 15px; color: var(--muted); }
+    .card .stack { margin-top: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--accent); }
+    .card.featured { grid-column: 1 / -1; }
+
+    .more { margin-top: 18px; color: var(--muted); font-size: 15px; }
+    .more strong { color: var(--ink); font-weight: 600; }
+
+    /* Skills */
+    .skills { display: grid; gap: 18px; }
+    .skills .row { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: start; }
+    .skills .label { font-weight: 600; font-size: 15px; padding-top: 4px; }
+    @media (max-width: 560px) { .skills .row { grid-template-columns: 1fr; gap: 8px; } }
+
+    /* Simple lists */
+    .list { list-style: none; display: grid; gap: 10px; }
+    .list li { padding-left: 22px; position: relative; }
+    .list li::before {
+      content: ""; position: absolute; left: 0; top: 11px;
+      width: 8px; height: 8px; border-radius: 2px; background: var(--accent);
+    }
+
+    footer {
+      padding-top: 30px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    @media print {
+      aside { position: static; height: auto; }
+      .wrap { grid-template-columns: 1fr; }
+      nav.toc, .btn { display: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside>
+      <!-- To use a photo: put photo.jpg in the repo and replace "UK" with <img src="photo.jpg" alt="Umar Khan"> -->
+      <div class="avatar">UK</div>
+
+      <h1>Umar Khan</h1>
+      <p class="role">AI Research Engineer</p>
+      <p class="affil">MSc Electrical Engineering (AI Stream)<br />Yuan Ze University, Taiwan</p>
+
+      <ul class="contact">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+          <a href="mailto:s1144866@mail.yzu.edu.tw">s1144866@mail.yzu.edu.tw</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/></svg>
+          <a href="https://www.linkedin.com/in/umar-khan-255943241" target="_blank" rel="noopener">linkedin.com/in/umar-khan</a>
+        </li>
+        <!-- Add your GitHub profile by uncommenting and editing:
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 20 4.8 4.8 4.8 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A4.8 4.8 0 0 0 5 4.8a5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
+          <a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">github.com/YOUR-USERNAME</a>
+        </li>
+        -->
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Taoyuan, Taiwan
+        </li>
+      </ul>
+
+      <!-- Upload your resume to the repo as resume.pdf for this button to work -->
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>
+        Download CV
+      </a>
+
+      <nav class="toc">
+        <a href="#about">01 · About</a>
+        <a href="#experience">02 · Experience</a>
+        <a href="#education">03 · Education</a>
+        <a href="#projects">04 · Projects</a>
+        <a href="#skills">05 · Skills</a>
+        <a href="#certifications">06 · Certifications</a>
+        <a href="#honors">07 · Honors &amp; Leadership</a>
+      </nav>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main>
+
+      <section id="about">
+        <h2>About</h2>
+        <p class="lead">
+          I'm an AI Research Engineer pursuing a master's in Electrical Engineering (AI Stream) at
+          Yuan Ze University, Taiwan. I build intelligent systems with machine learning, deep learning,
+          computer vision and NLP, with a growing focus on robotics.
+        </p>
+        <p>
+          My work spans the full AI pipeline — data collection, cleaning and annotation, model training
+          and optimization, deployment and testing — along with research and technical writing. I'm
+          motivated by AI projects that solve real-world problems.
+        </p>
+        <div class="tags" style="margin-top:22px">
+          <span class="tag">Robotics</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">Adversarial ML</span>
+          <span class="tag">Agentic AI</span>
+          <span class="tag">Large Language Models</span>
+          <span class="tag">Deep Learning</span>
+          <span class="tag">Mathematical Modeling</span>
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+
+        <div class="entry">
+          <div>
+            <h3>AI Research Engineer</h3>
+            <p class="org">College of Aeronautical Engineering, NUST — Risalpur, Pakistan</p>
+          </div>
+          <span class="date">Oct 2024 – Jan 2026</span>
+          <div class="body">
+            <ul>
+              <li>Collected, cleaned, annotated and preprocessed datasets for adversarial machine learning research.</li>
+              <li>Trained deep learning models and carried out adversarial attacks in both digital and physical domains.</li>
+              <li>Documented experimental procedures, results and analyses; preparing a research paper for a peer-reviewed journal.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div>
+            <h3>AI Engineer Intern</h3>
+            <p class="org">KryptoMind LLC</p>
+          </div>
+          <span class="date">Sep 2024 – Oct 2024</span>
+          <div class="body">
+            <ul>
+              <li>Fine-tuned Transformer models for NLP applications.</li>
+              <li>Built Retrieval-Augmented Generation (RAG) applications.</li>
+              <li>Developed interfaces with FastAPI and Gradio.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div>
+            <h3>NLP Intern</h3>
+            <p class="org">CodexCue</p>
+          </div>
+          <span class="date">May 2024 – Jun 2024</span>
+          <div class="body">
+            <ul>
+              <li>Conducted exploratory data analysis and visualization of textual datasets.</li>
+              <li>Built sentiment analysis models.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div>
+            <h3>ML Engineer Intern</h3>
+            <p class="org">National Center of Artificial Intelligence (NCAI), UET Peshawar</p>
+          </div>
+          <span class="date">Mar 2024 – Apr 2024</span>
+          <div class="body">
+            <ul>
+              <li>Deployed YOLOv8 models for real-time person detection and counting.</li>
+              <li>Improved accuracy and performance on live video feeds.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div>
+            <h3>ML Engineer Intern</h3>
+            <p class="org">Mentorness</p>
+          </div>
+          <span class="date">Dec 2023 – Jan 2024</span>
+          <div class="body">
+            <ul>
+              <li>Performed data analysis and regression modeling.</li>
+              <li>Wrote comprehensive technical reports.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+
+        <div class="entry">
+          <div>
+            <h3>Master of Electrical Engineering, Program B (AI Stream)</h3>
+            <p class="org">Yuan Ze University — Taoyuan, Taiwan</p>
+          </div>
+          <span class="date">Feb 2026 – Present</span>
+          <div class="body">
+            <p>Focus: Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, Robotics</p>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div>
+            <h3>BSc Computer Systems Engineering</h3>
+            <p class="org">University of Engineering and Technology (UET) — Peshawar, Pakistan</p>
+          </div>
+          <span class="date">Sep 2020 – Jun 2024</span>
+          <div class="body">
+            <p>CGPA: 3.49 / 4.0</p>
+            <div class="fyp">
+              <strong>Final Year Project — AI-Powered Object Detection and Recognition System for Visually Impaired People</strong>
+              A Flutter mobile app with real-time object detection, route-defect detection and traffic-sign
+              recognition using YOLOv8 and custom models, with TensorFlow Lite for on-device inference and
+              WebSocket for real-time video communication.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="projects">
+          <div class="card featured">
+            <h3>Adversarial Attacks on Object Detectors</h3>
+            <p>
+              Developed a model-agnostic adversarial patch that deceives state-of-the-art object detection models.
+              Trained and optimized patches across 18 configuration settings and evaluated them in both digital
+              simulation and real-world physical environments.
+            </p>
+            <p class="stack">PyTorch · YOLO · Adversarial ML · Physical-world attacks</p>
+          </div>
+
+          <div class="card">
+            <h3>PDF RAG with Local &amp; Google Retriever</h3>
+            <p>
+              A document QA chatbot that answers from local PDFs and falls back to Google Search when no relevant
+              content is found locally.
+            </p>
+            <p class="stack">RAG · Embeddings · LLMs · Gradio</p>
+          </div>
+
+          <div class="card">
+            <h3>Real-Time Person Counting</h3>
+            <p>
+              YOLOv8-based real-time person detection and counting, served through a FastAPI web interface.
+            </p>
+            <p class="stack">YOLOv8 · OpenCV · FastAPI</p>
+          </div>
+
+          <div class="card">
+            <h3>Assistive Vision App (FYP)</h3>
+            <p>
+              On-device object, route-defect and traffic-sign detection to help visually impaired users navigate.
+            </p>
+            <p class="stack">Flutter · YOLOv8 · TensorFlow Lite · WebSocket</p>
+          </div>
+
+          <div class="card">
+            <h3>Time Series Sales Analysis</h3>
+            <p>
+              Cleaned sales data, visualized trends and applied forecasting models to predict future performance.
+            </p>
+            <p class="stack">Pandas · Forecasting · Visualization</p>
+          </div>
+        </div>
+
+        <p class="more">
+          <strong>More:</strong> Named Entity Recognition with BERT · Urdu–English Translation (fine-tuned Transformers) ·
+          Text Generation with RNN/LSTM/GRU · Sentiment Analysis &amp; Spam Detection · Keyword Extraction ·
+          Solar Energy Prediction · World Cup 2023 Data Analysis · Heart Disease Prediction
+        </p>
+      </section>
+
+      <section id="skills">
+        <h2>Skills</h2>
+        <div class="skills">
+          <div class="row">
+            <span class="label">Languages</span>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">C</span><span class="tag">C++</span>
+              <span class="tag">JavaScript</span><span class="tag">HTML/CSS</span>
+            </div>
+          </div>
+          <div class="row">
+            <span class="label">Frameworks</span>
+            <div class="tags">
+              <span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">OpenCV</span>
+              <span class="tag">FastAPI</span><span class="tag">Gradio</span><span class="tag">React</span>
+            </div>
+          </div>
+          <div class="row">
+            <span class="label">AI / ML</span>
+            <div class="tags">
+              <span class="tag">YOLO</span><span class="tag">Transformers</span><span class="tag">Vision Transformers</span>
+              <span class="tag">RAG</span><span class="tag">Chatbots</span><span class="tag">Adversarial ML</span>
+            </div>
+          </div>
+          <div class="row">
+            <span class="label">Workflow</span>
+            <div class="tags">
+              <span class="tag">EDA</span><span class="tag">Data Collection &amp; Annotation</span>
+              <span class="tag">Model Training &amp; Optimization</span><span class="tag">Deployment</span>
+              <span class="tag">Academic Writing</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="certifications">
+        <h2>Certifications</h2>
+        <ul class="list">
+          <li>Machine Learning Specialization — Coursera</li>
+          <li>TensorFlow Developer Specialization — Coursera</li>
+          <li>AI for Everyone — Coursera</li>
+          <li>Computer Vision &amp; Image Processing — IBM</li>
+          <li>Python for Data Science — IBM</li>
+        </ul>
+      </section>
+
+      <section id="honors">
+        <h2>Honors &amp; Leadership</h2>
+        <ul class="list">
+          <li>Distinguished Scholarship Recipient — FSc, Bachelor's and Master's degrees</li>
+          <li>Director, Writing, Literary and Debating Society, UET Peshawar</li>
+          <li>Core Management Member, Google Developer Student Clubs (GDSC), UET Peshawar</li>
+          <li>Microsoft Learn Student Ambassador (Alpha)</li>
+        </ul>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Umar Khan · Built with HTML &amp; CSS, hosted on GitHub Pages
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Highlight the current section in the sidebar
+    const links = document.querySelectorAll("nav.toc a");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll("main section").forEach((s) => observer.observe(s));
+  </script>
+</body>
+</html>
